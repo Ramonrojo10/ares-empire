@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import FilmA from "../components/FilmA.astro";
+import FilmB from "../components/FilmB.astro";
+import Detalle from "../components/Detalle.astro";
+import Riel from "../components/Riel.astro";
+import Oro from "../components/Oro.astro";
+import Cierre from "../components/Cierre.astro";
+---
+<Base>
+  <Header />
+  <main>
+    <FilmA />
+    <FilmB />
+    <Riel />
+    <Detalle />
+    <Oro />
+    <Cierre />
+  </main>
+</Base>
+<script>
+  import { initFilms } from "../scripts/film";
+  import { initDetalle } from "../scripts/detalle";
+  initFilms();
+  initDetalle();
+</script>

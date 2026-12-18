@@ -1,0 +1,17 @@
+---
+interface Props { name: "whatsapp" | "instagram" }
+const { name } = Astro.props;
+---
+{name === "whatsapp" && (
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 8.300 19.200z" />
+    <path d="M9 8.200c0 3.300 3.500 6.800 6.800 6.800l1.200-1.300-2.100-1.300-.9.800c-1.100-.4-2-1.300-2.400-2.400l.8-.9-1.300-2.100z" />
+  </svg>
+)}
+{name === "instagram" && (
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3.500" y="3.500" width="17" height="17" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17.200 6.800h.01" />
+  </svg>
+)}

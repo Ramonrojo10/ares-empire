@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { whatsappUrl } from "../config";
+---
+<header class="top">
+  <a href="#inicio" class="mark" aria-label="Ares Empire, inicio">
+    <img src="/brand/ares-emblema-oro.svg" alt="" height="32" width="25" />
+  </a>
+  <a class="link" href={whatsappUrl()} target="_blank" rel="noopener">
+    <Icon name="whatsapp" /> WhatsApp
+  </a>
+</header>
+<style>
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem var(--pad);
+    pointer-events: none;
+  }
+  .top > * { pointer-events: auto; }
+  .mark img { height: 32px; width: auto; }
+  .mark img { transition: filter 180ms var(--ease-out); }
+  :global(html.on-gold) .mark img { filter: brightness(0); }
+  :global(html.on-gold) .link { color: var(--ground); text-shadow: none; }
+  .link { text-shadow: 0 0 12px #0a0908; font-weight: 500; }
+</style>

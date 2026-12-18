@@ -1,0 +1,147 @@
+---
+import Icon from "./Icon.astro";
+import { piezas, MATERIAL, pedidoTexto } from "../data/piezas";
+import { whatsappUrl } from "../config";
+
+const first = piezas[0];
+const money = (n: number) => `$${n.toLocaleString("es-MX")} MXN`;
+---
+<section id="coleccion" class="riel" aria-labelledby="riel-h">
+  <h2 id="riel-h">La colección</h2>
+  <div class="track" id="riel-track" role="group" aria-label="Piezas de la colección">
+    <ul class="inner">
+      {piezas.map((p, i) => (
+        <li class="slot" data-side={i < piezas.length / 2 ? "l" : "r"}>
+          <button
+            type="button"
+            class="piece"
+            aria-pressed={i === 0 ? "true" : "false"}
+            aria-label={`${p.name}, ${p.size}`}
+            data-name={p.name}
+            data-size={p.size}
+            data-price={p.price === null ? "" : money(p.price)}
+            data-href={whatsappUrl(pedidoTexto(p))}
+          >
+            <span class="body">
+              <svg class="hook" viewBox="0 0 20 18" aria-hidden="true">
+                <circle cx="10" cy="9" r="6" />
+              </svg>
+              <img src={`/piezas/${p.id}.webp`} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="panel" aria-live="polite">
+    <div class="panel-body" id="panel-body">
+      <h3 id="p-name">{first.name}</h3>
+      <p class="mat">{MATERIAL}</p>
+      <p class="size" id="p-size">{first.size}</p>
+      <p class="price" id="p-price" hidden={first.price === null}>{first.price === null ? "" : money(first.price)}</p>
+      <a class="btn" id="p-cta" href={whatsappUrl(pedidoTexto(first))} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .riel { padding: 14vh 0 12vh; }
+  .riel h2 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    text-align: center;
+    padding: 0 var(--pad);
+    margin-bottom: 4rem;
+  }
+  .track {
+    --ph: min(58svh, 560px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-top: 12px;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .inner {
+    list-style: none; margin: 0; padding: 0 calc(50vw - 23vw);
+    display: flex; width: max-content; min-width: 100%;
+    position: relative;
+  }
+  .inner::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(to right, var(--gold-deep), var(--gold) 20%, var(--gold) 80%, var(--gold-deep));
+  }
+  .slot {
+    flex: 0 0 46vw; scroll-snap-align: center;
+    display: flex; justify-content: center;
+  }
+  .riel-armed .slot { opacity: 0; transform: translate3d(var(--from, 0), 0, 0); }
+  .riel-armed.in .slot {
+    opacity: 1; transform: none;
+    transition: transform 900ms var(--ease-out) var(--d, 0ms), opacity 400ms var(--ease-out) var(--d, 0ms);
+  }
+  .piece {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    transform-origin: 50% 0;
+    transform: rotate(calc(var(--r, 0) * 1deg));
+    opacity: 0.45;
+    transition: opacity 220ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .piece[aria-pressed="true"] { opacity: 1; }
+  .piece:focus-visible { outline-offset: 8px; }
+  .body {
+    display: block; position: relative;
+    transform-origin: 50% 0;
+    transition: transform 260ms var(--ease-out);
+  }
+  .piece[aria-pressed="true"] .body { transform: scale(1.06); }
+  .body img {
+    height: var(--ph); width: auto; max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .hook {
+    position: absolute; left: 50%; top: -9px; width: 20px; height: 18px; margin-left: -10px;
+    fill: none; stroke: var(--gold); stroke-width: 1.5; z-index: 1;
+  }
+  .panel { margin-top: 3.5rem; padding: 0 var(--pad); text-align: center; min-height: 15rem; }
+  .panel-body {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .panel-body.out { opacity: 0; transform: translateY(6px); }
+  .panel h3 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+  .mat { color: var(--gold); }
+  .price { font-size: 1.5rem; }
+  .panel .btn { margin-top: 1.25rem; }
+
+  @media (min-width: 900px) {
+    .track { overflow-x: visible; scroll-snap-type: none; }
+    .inner { padding: 0 var(--pad); width: 100%; max-width: 1200px; margin: 0 auto; }
+    .slot { flex: 1 1 0; }
+  }
+  @media (min-width: 1024px) {
+    .riel {
+      display: grid; grid-template-columns: minmax(0, 1fr) 21rem; column-gap: 3rem;
+      align-items: center;
+      max-width: 1480px; margin: 0 auto;
+      padding: 11vh var(--pad) 5vh;
+    }
+    .riel h2 { grid-column: 1 / -1; margin-bottom: 2.5rem; font-size: clamp(2rem, 4vw, 3rem); padding: 0; }
+    .track { --ph: min(58vh, 560px); grid-column: 1; }
+    .inner { padding: 0 1rem; max-width: none; }
+    .piece { opacity: 0.6; }
+    .piece[aria-pressed="true"] { opacity: 1; }
+    .panel { grid-column: 2; margin-top: 0; padding: 0; text-align: left; min-height: 0; }
+    .panel-body { align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .riel-armed .slot { opacity: 1; transform: none; }
+    .body, .piece, .panel-body { transition: none; }
+  }
+</style>
+<script>
+  import { initRiel } from "../scripts/riel";
+  initRiel();
+</script>

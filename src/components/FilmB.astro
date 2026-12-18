@@ -1,0 +1,148 @@
+---
+import Glow from "./Glow.astro";
+import { piezas } from "../data/piezas";
+
+const giants = [
+  { text: "ORO 18K", from: 8, to: 32 },
+  { text: "TIJUANA", from: 34, to: 48 },
+  { text: "TECATE", from: 47, to: 60 },
+  { text: "WHATSAPP", from: 62, to: 82 },
+];
+const beats = [
+  { text: "Laminado oro 18k", from: 8, to: 32 },
+  { text: "Entregas en Tijuana y Tecate", from: 34, to: 60 },
+  { text: "Pídela directo", from: 62, to: 82 },
+];
+---
+<section class="film film-b" data-film="b" data-src="/film/v2/" data-count="211" data-mode-d="cover" data-mode-m="cover">
+  <div class="stage">
+    <div class="scene">
+      <Glow />
+      <div class="giants" aria-hidden="true">
+        {giants.map((g) => <span class="giant" data-from={g.from} data-to={g.to}>{g.text}</span>)}
+      </div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="giants front" aria-hidden="true">
+        {giants.map((g) => <span class="giant" data-from={g.from} data-to={g.to}>{g.text}</span>)}
+      </div>
+    </div>
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="/film/v2/m/0211.webp" /><img class="still" src="/film/v2/d/0211.webp" alt="Cadena torzal de laminado oro 18k colgando completa sobre fondo negro" loading="lazy" decoding="async" /></picture>
+    <div class="arrivals" data-arrive data-arr-from="78" data-arr-to="96" aria-hidden="true">
+      <span class="arr-rail"></span>
+      {piezas.map((p, i) => (
+        <div class={`arr${i === 0 ? " first" : ""}`} style={`--i:${i};--dx:${i === 1 ? -60 : 62 + i * 6}`}>
+          <div class="swing">
+            <svg class="hook" viewBox="0 0 20 18"><circle cx="10" cy="9" r="6" /></svg>
+            <img src={`/piezas/${p.id}.webp`} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="beats">
+      {beats.map((b) => <p class="beat" data-from={b.from} data-to={b.to}>{b.text}</p>)}
+    </div>
+  </div>
+</section>
+<style is:global>
+  /* la escena (brillo + palabras + lienzo) se encoge hacia el riel al llegar las piezas */
+  .film-b .scene {
+    --sx: 0%;
+    position: absolute; inset: 0; background: var(--ground);
+    transform-origin: 50% 0;
+    transform:
+      translate3d(calc(var(--s, 0) * var(--sx)), calc(var(--s, 0) * 14svh), 0)
+      scale(calc(1 - var(--s, 0) * (1 - var(--k, 0.7))));
+    opacity: calc(1 - var(--c, 0));
+    will-change: transform, opacity;
+  }
+  .film-b .giants.front .giant {
+    color: var(--ground);
+    mix-blend-mode: multiply;
+    opacity: calc(var(--o, 0) * 0.5);
+  }
+  .film-b .giants { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .film-b .giant {
+    position: absolute; left: 50%; top: 42%;
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    font-size: 32vw;
+    color: var(--gold);
+    opacity: calc(var(--o, 0) * 0.24);
+    transform: translate3d(calc(-50% + var(--x, 0) * 1vw), -50%, 0);
+    will-change: transform, opacity;
+  }
+  .film-b .arrivals { --ph: min(58svh, 560px); --dim: 0.45; position: absolute; inset: 0; pointer-events: none; }
+  .film-b .arr-rail {
+    position: absolute; left: 0; right: 0; top: 14svh; height: 1px;
+    background: linear-gradient(to right, var(--gold-deep), var(--gold) 20%, var(--gold) 80%, var(--gold-deep));
+    transform: scaleX(var(--s, 0)); opacity: var(--s, 0);
+  }
+  .film-b .arr {
+    position: absolute; top: 14svh; left: calc(50% + var(--i) * 46vw);
+    opacity: calc(var(--s, 0) * var(--dim));
+    transform: translate3d(calc(-50% + (1 - var(--s, 0)) * var(--dx) * 1vw), 0, 0);
+    will-change: transform, opacity;
+  }
+  /* la primera ranura la ocupa la cadena de la película, que se encoge hasta aquí */
+  .film-b .arr.first { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  .film-b .arr.first img { opacity: var(--c, 0); transform: scale(1.06); transform-origin: 50% 0; }
+  .film-b .arr.first .hook { opacity: var(--hk, 0); }
+  .film-b .swing {
+    position: relative; transform-origin: 50% 0;
+    transform: rotate(calc(var(--r, 0) * 1deg));
+  }
+  .film-b .swing img { height: var(--ph); width: auto; display: block; }
+  .film-b .swing .hook {
+    position: absolute; left: 50%; top: -9px; width: 20px; height: 18px; margin-left: -10px;
+    fill: none; stroke: var(--gold); stroke-width: 1.5;
+  }
+  .film-b .beats {
+    position: absolute; z-index: 2;
+    left: 0; right: 0; bottom: 0;
+    height: calc(100lvh - 100svh + 26svh);
+    padding: 0 var(--pad) calc(100lvh - 100svh + 6svh);
+    display: grid; align-items: end;
+    background: linear-gradient(to top, rgba(10, 9, 8, 0.92), rgba(10, 9, 8, 0.55) 60%, rgba(10, 9, 8, 0));
+    pointer-events: none;
+  }
+  .film-b .beat {
+    grid-area: 1 / 1;
+    font-family: var(--body);
+    font-weight: 500;
+    line-height: 1.3;
+    font-size: clamp(1.125rem, 4.6vw, 1.5rem);
+    color: var(--text);
+    opacity: var(--o, 0);
+    transform: translate3d(0, calc(var(--y, 0) * 1px), 0);
+    will-change: transform, opacity;
+  }
+  @media (min-width: 900px) {
+    .film-b .giant { font-size: 22vw; }
+    .film-b .arr { left: calc((var(--i) + 0.5) * 25%); }
+    .film-b .scene { --sx: -37.5%; }
+    .film-b .beats {
+      top: 0; right: auto; width: min(40vw, 520px); height: auto;
+      padding: 0 0 0 var(--pad);
+      align-items: center;
+      background: linear-gradient(to right, rgba(10, 9, 8, 0.8), rgba(10, 9, 8, 0));
+    }
+    .film-b .beat { font-size: 1.5rem; max-width: 18ch; }
+  }
+  @media (min-width: 1024px) {
+    .film-b .arrivals { --dim: 0.6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-b .stage { height: auto; }
+    .film-b .giants, .film-b .arrivals { display: none; }
+    .film-b .scene { transform: none; }
+    .film-b .still { position: static; height: auto; max-height: 80svh; object-fit: contain; }
+    .film-b .beats {
+      position: static; width: auto; height: auto; display: flex; flex-direction: column;
+      gap: 1rem; padding: 2rem var(--pad) 4rem; background: none;
+    }
+    .film-b .beat { opacity: 1; transform: none; max-width: none; }
+  }
+</style>

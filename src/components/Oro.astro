@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+import { whatsappUrl } from "../config";
+---
+<section class="oro" id="pedido">
+  <div class="oro-in">
+    <h2>Hecho para destacar</h2>
+    <a class="btn btn-inv" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Pedir por WhatsApp</a>
+  </div>
+</section>
+<style>
+  .oro {
+    background: linear-gradient(170deg, #d1ac55, #be963f);
+    color: var(--ground);
+    padding: 18vh var(--pad);
+    min-height: 90svh;
+    display: grid; place-items: center; text-align: center;
+    clip-path: inset(var(--c, 0%) 0 0 0);
+    overflow: clip;
+  }
+  .oro-in {
+    display: flex; flex-direction: column; align-items: center; gap: 3rem;
+    opacity: var(--t, 1);
+    transform: translate3d(0, calc((1 - var(--t, 1)) * 24px), 0);
+  }
+  .oro h2 { font-size: clamp(3rem, 13vw, 9.5rem); line-height: 1.02; max-width: 12ch; }
+  .oro :focus-visible { outline-color: var(--ground); }
+</style>
+<script>
+  import { initOro } from "../scripts/oro";
+  initOro();
+</script>

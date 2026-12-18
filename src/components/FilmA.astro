@@ -1,0 +1,114 @@
+---
+import Glow from "./Glow.astro";
+---
+<section id="inicio" class="film film-a" data-film="a" data-src="/film/v1/" data-count="195" data-mode-d="cover" data-mode-m="contain" data-zoom-m="1.1">
+  <div class="stage">
+    <Glow />
+    <canvas aria-hidden="true"></canvas>
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="/film/v1/m/0100.webp" /><img class="still" src="/film/v1/d/0100.webp" alt="Cadena torzal de laminado oro 18k con un destello sobre fondo negro" loading="lazy" decoding="async" /></picture>
+    <div class="overlay" data-out="70">
+      <h1>Ares Empire</h1>
+      <p class="slogan">Hecho para destacar</p>
+    </div>
+    <span class="hairline" aria-hidden="true"></span>
+  </div>
+</section>
+<style is:global>
+  .film { position: relative; }
+  .film-a { height: 220vh; }
+  .film-b { height: 270vh; }
+  .film .stage {
+    position: sticky; top: 0;
+    height: 100vh; height: 100lvh;
+    overflow: hidden;
+    background: var(--ground);
+  }
+  .film-a .stage { --ga1: 0.1; --ga2: 0; }
+  .film-b .stage { --ga1: 0.15; --ga2: 0; }
+  .glow {
+    position: absolute; inset: -30%; pointer-events: none;
+    will-change: transform, opacity;
+    transform: translate3d(calc(var(--gx, 0) * 1vw), calc(var(--gy, 0) * 1vh), 0) scale(var(--gs, 1));
+  }
+  .glow.g1 {
+    opacity: var(--ga1, 0);
+    background: radial-gradient(closest-side, rgba(130, 84, 30, 1), rgba(130, 84, 30, 0.35) 55%, rgba(130, 84, 30, 0));
+  }
+  .glow.g2 {
+    opacity: var(--ga2, 0);
+    background: radial-gradient(closest-side, rgba(96, 54, 20, 1), rgba(96, 54, 20, 0.4) 55%, rgba(96, 54, 20, 0));
+  }
+  .film canvas {
+    mix-blend-mode: lighten;
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    /* difuminado de los bordes del cuadro (medidas puestas por el motor en cada resize) */
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent var(--ty0, 0px), #000 var(--ty1, 0px), #000 var(--by1, 100%), transparent var(--by0, 100%)),
+      linear-gradient(to right, transparent var(--lx0, 0px), #000 var(--lx1, 0px), #000 var(--rx1, 100%), transparent var(--rx0, 100%));
+    mask-image:
+      linear-gradient(to bottom, transparent var(--ty0, 0px), #000 var(--ty1, 0px), #000 var(--by1, 100%), transparent var(--by0, 100%)),
+      linear-gradient(to right, transparent var(--lx0, 0px), #000 var(--lx1, 0px), #000 var(--rx1, 100%), transparent var(--rx0, 100%));
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .film .still { display: none; }
+  .film .stage::before {
+    content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 120px;
+    background: linear-gradient(to bottom, rgba(10, 9, 8, 0.55), rgba(10, 9, 8, 0));
+    pointer-events: none;
+  }
+
+  .film-a .overlay {
+    position: absolute; left: 0; right: 0;
+    bottom: calc(100lvh - 100svh + 14svh);
+    text-align: center;
+    padding: 0 var(--pad);
+    opacity: var(--o, 1);
+    transform: translate3d(0, calc(var(--y, 0) * 1px), 0);
+    will-change: transform, opacity;
+  }
+  .film-a h1 {
+    animation: title-in 1800ms var(--ease-out) both;
+    font-size: clamp(2.5rem, 10.5vw, 6.5rem);
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-shadow: 0 2px 30px rgba(10, 9, 8, 0.8);
+  }
+  .film-a .slogan {
+    animation: rise-in 900ms var(--ease-out) 700ms both;
+    margin-top: 0.6rem;
+    font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .hairline {
+    position: absolute; left: 50%; bottom: calc(100lvh - 100svh + 4svh);
+    width: min(40vw, 260px); height: 1px; margin-left: calc(min(40vw, 260px) / -2);
+    background: var(--gold);
+    transform-origin: center;
+    animation: pulse 2.4s var(--ease-out) infinite alternate;
+  }
+  @keyframes title-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+  @keyframes rise-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+  html.scrolled .hairline { display: none; }
+  @keyframes pulse {
+    from { opacity: 0.25; transform: scaleX(0.35); }
+    to { opacity: 0.95; transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film { height: auto; }
+    .film .stage { position: relative; height: 100svh; }
+    .film canvas { display: none; }
+    .film .still {
+      display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hairline { display: none; }
+    .film-a h1, .film-a .slogan { animation: none; }
+    .film-a .overlay { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) and (orientation: portrait) {
+    .film .still { object-fit: contain; }
+  }
+</style>
