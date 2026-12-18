@@ -48,11 +48,17 @@ export function initRiel() {
   };
 
   const scrollable = () => track.scrollWidth > track.clientWidth + 2;
+  // Solo mueve el carril en horizontal; nunca la página.
+  const centreOn = (i: number) => {
+    const slot = slots[i];
+    const left = slot.offsetLeft + slot.offsetWidth / 2 - track.clientWidth / 2;
+    track.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+  };
 
   pieces.forEach((b, i) => {
     b.addEventListener("click", () => {
       select(i);
-      if (scrollable()) b.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      if (scrollable()) centreOn(i);
     });
     b.addEventListener("pointerenter", (e) => {
       if (e.pointerType === "mouse" && !scrollable()) select(i);
@@ -66,7 +72,7 @@ export function initRiel() {
     const n = Math.max(0, Math.min(pieces.length - 1, current + (e.key === "ArrowRight" ? 1 : -1)));
     pieces[n].focus({ preventScroll: true });
     select(n);
-    if (scrollable()) pieces[n].scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    if (scrollable()) centreOn(n);
   });
 
   // En el teléfono (carril con scroll) la pieza centrada es la seleccionada.

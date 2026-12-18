@@ -75,11 +75,6 @@ const money = (n: number) => `$${n.toLocaleString("es-MX")} MXN`;
     flex: 0 0 46vw; scroll-snap-align: center;
     display: flex; justify-content: center;
   }
-  .riel-armed .slot { opacity: 0; transform: translate3d(var(--from, 0), 0, 0); }
-  .riel-armed.in .slot {
-    opacity: 1; transform: none;
-    transition: transform 900ms var(--ease-out) var(--d, 0ms), opacity 400ms var(--ease-out) var(--d, 0ms);
-  }
   .piece {
     background: none; border: 0; padding: 0; cursor: pointer;
     transform-origin: 50% 0;
@@ -137,7 +132,6 @@ const money = (n: number) => `$${n.toLocaleString("es-MX")} MXN`;
     .panel-body { align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .riel-armed .slot { opacity: 1; transform: none; }
     .body, .piece, .panel-body { transition: none; }
   }
 </style>
