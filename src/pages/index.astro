@@ -1,27 +1,24 @@
 ---
-import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import FilmA from "../components/FilmA.astro";
-import FilmB from "../components/FilmB.astro";
-import Detalle from "../components/Detalle.astro";
-import Riel from "../components/Riel.astro";
-import Oro from "../components/Oro.astro";
-import Cierre from "../components/Cierre.astro";
+import Layout from "../ropa/Layout.astro";
+import Intro from "../ropa/Intro.astro";
+import Header from "../ropa/Header.astro";
+import Hero from "../ropa/Hero.astro";
+import Catalogo from "../ropa/Catalogo.astro";
+import Cierre from "../ropa/Cierre.astro";
+import Cart from "../ropa/Cart.astro";
+import JsonLd from "../ropa/JsonLd.astro";
 ---
-<Base>
+<Layout>
+  <JsonLd slot="head" />
+  <Intro />
   <Header />
-  <main>
-    <FilmA />
-    <FilmB />
-    <Riel />
-    <Detalle />
-    <Oro />
+  <main id="top">
+    <Hero />
+    <Catalogo />
     <Cierre />
   </main>
-</Base>
+  <Cart />
+</Layout>
 <script>
-  import { initFilms } from "../scripts/film";
-  import { initDetalle } from "../scripts/detalle";
-  initFilms();
-  initDetalle();
+  import "../ropa/ropa";
 </script>

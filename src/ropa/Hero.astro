@@ -1,0 +1,90 @@
+---
+import { sudaderas, FAMILIAS, TALLAS, TALLA_INICIAL, DETALLES, formatoPrecio, img, temaCss } from "./data";
+
+const colores = sudaderas();
+const fam = FAMILIAS.sudadera;
+const [first] = colores;
+---
+<section class="hero" id="inicio" aria-label="Sudadera Pesada">
+  <div class="hero-card" data-hero>
+    <div class="panels">
+      {colores.map((p, i) => (
+        <div class={`panel${i === 0 ? " is-active" : ""}`} data-id={p.id} data-i={i} style={temaCss(p)}>
+          <div class="panel-bg"></div>
+          <div class="word" aria-hidden="true" style={`--n:${p.palabra!.length}`}><span>{p.palabra}</span></div>
+          <div class="floor" aria-hidden="true"></div>
+          <div class="garment">
+            <img
+              src={img(p, 1600)}
+              alt={`${fam.nombre} ${p.color}`}
+              width="1600"
+              height="1600"
+              decoding="async"
+              fetchpriority={i === 0 ? "high" : "low"}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="ui">
+      <span class="stk stk-a" style="--r:-7deg;--d:.05s"><span>FELPA 450 G</span></span>
+      <span class="stk stk-b" style="--r:-6deg;--d:.15s"><span>EDICIÓN LIMITADA</span></span>
+      <span class="stk stk-seal" style="--r:8deg;--d:.25s" aria-hidden="true">
+        <svg class="seal-ring" viewBox="0 0 120 120">
+          <defs><path id="seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+          <text><textPath href="#seal-path" startOffset="0" textLength="272" lengthAdjust="spacing">ARES EMPIRE • NUEVO DROP •</textPath></text>
+        </svg>
+        <b>01</b>
+      </span>
+      <button class="hotspot stk" style="--r:0deg;--d:.35s" type="button" data-zoom-open aria-label="Ver de cerca">
+        <i>+</i><span>Ver de cerca</span>
+      </button>
+
+      <div class="ui-bottom">
+        <div class="info">
+        <p class="eyebrow">DROP 01 · 2026</p>
+        <h1 class="title">Sudadera<br />Pesada</h1>
+        <p class="price" data-price>{formatoPrecio(fam.precio)}</p>
+        </div>
+        <div class="selectors">
+          <div class="sel-color">
+            <p class="sel-label">COLOR</p>
+            <p class="color-name" data-color-name aria-live="polite">{first.color}</p>
+            <div class="swatches" role="radiogroup" aria-label="Color">
+              {colores.map((p, i) => (
+                <button
+                  type="button"
+                  class="swatch"
+                  role="radio"
+                  aria-checked={i === 0 ? "true" : "false"}
+                  aria-label={p.color}
+                  data-color={p.id}
+                  style={`--sw:${p.muestra}`}
+                ></button>
+              ))}
+            </div>
+          </div>
+          <div class="sel-size">
+            <p class="sel-label">TALLA</p>
+            <div class="sizes" role="radiogroup" aria-label="Talla">
+              {TALLAS.map((t) => (
+                <button type="button" class="size" role="radio" aria-checked={t === TALLA_INICIAL ? "true" : "false"} data-size={t}>{t}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <button class="add" type="button" data-add-hero>Agregar al carrito</button>
+      </div>
+    </div>
+
+    <div class="callouts" aria-hidden="true">
+      {DETALLES.map((d, i) => (
+        <div class={`callout c${i + 1}`} style={`--k:${i}`}>
+          <span class="lbl"><em>{String(i + 1).padStart(2, "0")}</em> {d}</span><span class="ln"></span><span class="dot"></span>
+        </div>
+      ))}
+    </div>
+    <button class="zoom-close" type="button" data-zoom-close tabindex="-1">Cerrar <span aria-hidden="true">×</span></button>
+  </div>
+</section>

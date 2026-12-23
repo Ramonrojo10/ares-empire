@@ -1,0 +1,22 @@
+---
+import { ENVIO_ZONAS } from "./data";
+---
+<div class="cart-backdrop" data-cart-backdrop></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert aria-hidden="true">
+  <div class="cart-head">
+    <h2 id="cart-title">Tu carrito</h2>
+    <button class="cart-x" type="button" data-close-cart aria-label="Cerrar carrito">×</button>
+  </div>
+  <p class="ship">Entregas en {ENVIO_ZONAS}</p>
+  <div class="bar"><i></i></div>
+  <div class="cart-lines" data-lines></div>
+  <div class="combo" data-combo hidden>
+    <p class="combo-label">COMBÍNALO CON</p>
+    <div class="combo-card" data-combo-card></div>
+  </div>
+  <div class="cart-foot">
+    <div class="subtotal"><span>Subtotal</span><b data-subtotal>$ 0</b></div>
+    <a class="checkout" href="#" data-checkout target="_blank" rel="noopener">Finalizar compra <span aria-hidden="true">→</span></a>
+    <button class="keep" type="button" data-close-cart>Seguir comprando</button>
+  </div>
+</aside>

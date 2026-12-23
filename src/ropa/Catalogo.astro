@@ -1,0 +1,37 @@
+---
+import { catalogo, FAMILIAS, nombreDe, precioDe, formatoPrecio, img } from "./data";
+
+const items = catalogo();
+---
+<section class="catalogo" id="catalogo" aria-labelledby="cat-title">
+  <div class="cat-head">
+    <h2 id="cat-title" class="cat-title">DROP 01</h2>
+    <p class="cat-sub">Sudaderas y chamarras para destacar.</p>
+  </div>
+  <div class="filters">
+    <div class="pills" role="group" aria-label="Filtrar">
+      <button type="button" class="pill is-on" data-f="todo" aria-pressed="true">Todo</button>
+      <button type="button" class="pill" data-f="sudadera" aria-pressed="false">Sudaderas</button>
+      <button type="button" class="pill" data-f="chamarra" aria-pressed="false">Chamarras</button>
+      <button type="button" class="pill" data-f="oferta" aria-pressed="false">Ofertas</button>
+    </div>
+    <p class="count" data-count aria-live="polite">{items.length} prendas</p>
+  </div>
+  <div class="grid" data-grid>
+    {items.map((p) => (
+      <article class="card" data-tipo={p.tipo} data-oferta={p.oferta ? "1" : "0"} data-id={p.id}>
+        <button type="button" class="card-btn" data-card={p.id} aria-label={p.tipo === "sudadera" ? `Ver ${nombreDe(p)} ${p.color}` : `Agregar ${nombreDe(p)} ${p.color} al carrito`}>
+          <span class="card-img" style={`--c:${p.fondo}`}>
+            <span class="tag">{p.etiqueta}</span>
+            <img src={img(p, 800)} alt={`${nombreDe(p)} ${p.color}`} width="800" height="800" loading="lazy" decoding="async" />
+          </span>
+        </button>
+        <div class="card-meta">
+          <p class="card-name"><span>{nombreDe(p)}</span><b>{formatoPrecio(precioDe(p))}</b></p>
+          <p class="card-color">{p.color}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="empty" data-empty hidden>Por ahora no hay prendas en oferta. Vuelve pronto.</p>
+</section>

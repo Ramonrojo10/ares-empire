@@ -1,0 +1,52 @@
+---
+import { SITE_URL, INSTAGRAM_URL } from "../config";
+import { catalogo, nombreDe, precioDe, img, MONEDA, PRECIO_PROVISIONAL } from "./data";
+
+const area = ["Tijuana", "Tecate"].map((n) => ({
+  "@type": "City",
+  name: n,
+  containedInPlace: { "@type": "AdministrativeArea", name: "Baja California", containedInPlace: { "@type": "Country", name: "MX" } },
+}));
+
+const data = [
+  {
+    "@context": "https://schema.org",
+    "@type": ["ClothingStore", "LocalBusiness"],
+    name: "Ares Empire",
+    url: SITE_URL,
+    image: `${SITE_URL}/og-ropa.jpg`,
+    description: "Sudaderas y chamarras con entrega en Tijuana y Tecate.",
+    telephone: "+52 665 149 8133",
+    areaServed: area,
+    sameAs: [INSTAGRAM_URL],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Drop 01",
+    itemListElement: catalogo().map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: `${nombreDe(p)} ${p.color}`,
+        image: `${SITE_URL}${img(p, 1600)}`,
+        color: p.color,
+        category: p.tipo === "sudadera" ? "Sudaderas" : "Chamarras",
+        brand: { "@type": "Brand", name: "Ares Empire" },
+        ...(PRECIO_PROVISIONAL
+          ? {}
+          : {
+              offers: {
+                "@type": "Offer",
+                price: precioDe(p),
+                priceCurrency: MONEDA.codigo,
+                availability: "https://schema.org/InStock",
+              },
+            }),
+      },
+    })),
+  },
+];
+---
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

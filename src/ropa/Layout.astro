@@ -1,0 +1,56 @@
+---
+import "./ropa.css";
+import { SITE_URL } from "../config";
+import { sudaderas, temaCss, img } from "./data";
+
+const title = "Ares Empire | Sudaderas y chamarras en Tijuana y Tecate";
+const description =
+  "Sudaderas pesadas de felpa 450 g y chamarras Titán. Drop 01 de Ares Empire con entrega en Tijuana y Tecate. Elige tu color y talla y haz tu pedido por WhatsApp.";
+const url = new URL(Astro.url.pathname, SITE_URL).href;
+const image = `${SITE_URL}/og-ropa.jpg`;
+const primera = sudaderas()[0];
+---
+<!doctype html>
+<html lang="es-MX" style={temaCss(primera)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F0F0F" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/brand/ares-emblema-oro.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={img(primera, 1600)} as="image" type="image/webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Ares Empire" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("intro");
+          // red de seguridad: el scroll nunca se queda bloqueado
+          setTimeout(function () { d.classList.remove("intro", "reveal"); }, 9000);
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
